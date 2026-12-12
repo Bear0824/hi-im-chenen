@@ -17,6 +17,24 @@ footer{background:var(--ink);color:white;padding:74px 0 23px}.footer-top{display
 .portrait-panel>img{object-position:50% 24%;filter:none}
 .portrait-panel .portrait-sticker{top:35px}
 .about-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%}
+.award-documents{grid-column:3 / -1;width:100%;padding:22px 0 5px;min-width:0}
+.award-documents>.mini-label{font-size:10px;color:var(--blue);margin-bottom:8px}
+.award-documents>h3{font-size:18px;letter-spacing:0;margin-bottom:16px}
+.document-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.document-card{display:grid;grid-template-columns:42px minmax(0,1fr) 20px;gap:14px;align-items:center;min-height:104px;padding:19px;border:1px solid var(--line);border-radius:15px;background:#fffefa;transition:border-color .2s,background .2s}
+.document-card:hover{border-color:var(--blue);background:#eef2ff}
+.document-icon{display:grid;place-content:center;width:42px;height:52px;font-family:Consolas,monospace;font-size:11px;font-weight:700;color:var(--blue);background:#e5ebff;border-radius:6px 12px 6px 6px}
+.document-card strong{display:block;font-size:14px;line-height:1.6;font-weight:700}
+.document-card small{display:block;font-size:10px;line-height:1.7;color:var(--muted);margin-top:5px}
+.document-card>span[aria-hidden]:last-of-type{font-size:22px;color:var(--blue)}
+.document-credit{font-size:11px;line-height:1.9;color:var(--muted);margin-top:13px}
+.document-credit a{text-decoration:underline;text-underline-offset:3px}
+.document-credit a:hover{color:var(--blue)}
+.project-documents>.intro{color:var(--muted);font-size:16px;margin-top:19px;max-width:680px}
+.document-group{padding-top:30px;margin-top:30px;border-top:1px solid var(--line)}
+.document-group>h3{font-size:21px;margin-bottom:20px}
+@media(max-width:850px){.award-documents{grid-column:1 / -1}.document-card{padding:16px;gap:11px}}
+@media(max-width:600px){.document-grid{grid-template-columns:minmax(0,1fr)}.award-documents{padding-top:18px}.award-documents>h3{font-size:17px}.document-card{min-height:96px}.document-card strong{font-size:14px}.document-credit{font-size:10px}.project-documents>.intro{font-size:14px}.document-group>h3{font-size:19px}}
 .event-image-link{display:block;position:relative;overflow:hidden;border-radius:14px;background:#edf0e7}
 .event-image-link img{width:100%;height:auto;object-fit:contain}
 .photo-expand{position:absolute;right:12px;bottom:12px;display:grid;place-content:center;width:34px;height:34px;border-radius:50%;background:var(--paper);color:var(--ink);box-shadow:0 2px 10px #17243e20;font-size:21px;transition:background .2s}

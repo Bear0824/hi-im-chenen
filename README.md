@@ -5,6 +5,8 @@ Bilingual static portfolio for 范振恩 / Chen-En Fan. Built with semantic HTML
 ## Edit and build
 
 - `content.mjs`: project descriptions, awards, credentials and experience.
+- `documents.mjs`: verified competition-to-document mapping, original titles and source credits.
+- `docs/`: eight original team PDFs matched to six competitions; contents and team credits are preserved.
 - `build.mjs`: bilingual page templates. Run `node build.mjs` from this folder after editing content.
 - `style.css`: responsive layout and print styles.
 - `app.js`: mobile navigation, project/award filters and résumé printing.
@@ -24,6 +26,7 @@ Publish the `main` branch from the repository root. `.nojekyll` keeps the static
 - Project prototypes and proposals are distinguished from deployed products, certifications and validated outcomes.
 - The source application PDF, transcript, student identifiers, telephone number and Instagram handle are not included.
 - External demos belong to their respective project teams and may change over time.
+- Shared team proposals were copied from Lulu’s public portfolio at the owner’s request, after checking project identity against the owner’s portfolio, named team members and local project records. Document links appear only under the matching competition; deck, outline and report labels retain their distinct meanings.
 - Chinese competition titles follow the supplied résumé; English titles are descriptive translations.
 - Source documents give conflicting years for the fintech micro-program presentation. This item is not added to the dated awards list pending clarification.
 
