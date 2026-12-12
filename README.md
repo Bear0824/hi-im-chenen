@@ -13,7 +13,7 @@ Bilingual static portfolio for 范振恩 / Chen-En Fan. Built with semantic HTML
 - `app.js`: mobile navigation, project/award filters and résumé printing.
 - `assets/`: selected portraits, event photos and prototype screenshots from the supplied portfolio.
 
-Five original studio photographs were added in December 2026: a smiling suit portrait for the homepage, a casual portrait for About, and three relaxed photographs in the homepage photo journal. WebP copies are sized for the web; original source files remain unchanged.
+Five original studio photographs were added in December 2026: a smiling suit portrait for the homepage, a casual portrait for About, and three relaxed photographs in the homepage photo journal. The current pages use high-quality JPEG exports from the original studio files: four portraits at 1920 × 2880 and one landscape image at 2880 × 1920 (JPEG quality 94). Original source files remain unchanged. Older WebP assets remain available for cached pages. Competition photos retain their source resolution; full-width project photos are capped at their native width to avoid upscaling.
 
 Serve this folder with any local static server, for example `python -m http.server 4173`, and open `http://localhost:4173/`.
 
