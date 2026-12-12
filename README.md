@@ -10,6 +10,8 @@ Bilingual static portfolio for 范振恩 / Chen-En Fan. Built with semantic HTML
 - `app.js`: mobile navigation, project/award filters and résumé printing.
 - `assets/`: selected portraits, event photos and prototype screenshots from the supplied portfolio.
 
+Five original studio photographs were added in December 2026: a smiling suit portrait for the homepage, a casual portrait for About, and three relaxed photographs in the homepage photo journal. WebP copies are sized for the web; original source files remain unchanged.
+
 Serve this folder with any local static server, for example `python -m http.server 4173`, and open `http://localhost:4173/`.
 
 ## GitHub Pages
