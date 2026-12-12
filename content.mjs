@@ -26,7 +26,7 @@ export const projects = [
     links:[['demo','https://a96020183.github.io/tapable-demo/start/'],['code','https://github.com/a96020183/tapable_sep'],['video','https://youtu.be/AtMjXhrwr38']]
   },
   {
-    id:'financept',color:'mint',category:'finance',year:'2025–2026',image:['financept-1.jpg','financept-2.jpg'],tags:['FINTECH','AI COACH','PRODUCT'],
+    id:'financept',color:'mint',category:'finance',year:'2025–2026',image:['financept-1.jpg','financept-2.jpg'],photo:'financept-team.jpg',tags:['FINTECH','AI COACH','PRODUCT'],
     zh:{name:'FinancePT',subtitle:'把日常消費，變成理財的起點。',role:'隊長・產品負責人',award:'AI 金融科技創新創意競賽佳作',
       summary:'整合智能選卡、語音記帳與 AI 理財教練，將金融知識轉化為日常可理解的行動。',
       problem:'年輕族群想開始理財，卻不容易持續記錄與理解自己的財務狀況。單純顯示數字，還不足以幫助使用者建立習慣。',
@@ -62,7 +62,7 @@ export const projects = [
     links:[['demo','https://nutrition-demo-nine.vercel.app/']]
   },
   {
-    id:'family',color:'lavender',category:'inclusive',year:'2026',image:['family-1.jpg','family-2.jpg'],tags:['GENERATIVE AI','LINE','SERVICE DESIGN'],
+    id:'family',color:'lavender',category:'inclusive',year:'2026',image:['family-1.jpg','family-2.jpg'],photo:'family-team.jpg',tags:['GENERATIVE AI','LINE','SERVICE DESIGN'],
     zh:{name:'親盈翻譯機',subtitle:'讓科技成為親情的橋梁。',role:'團隊 CEO・需求研究・產品規劃',award:'解決未來問題能力競賽佳作',summary:'以 LINE 為入口，透過語音與生成式 AI，降低長輩的數位焦慮與跨世代溝通門檻。',problem:'打字不便、網路用語陌生與操作焦慮，可能讓長輩更難分享生活，也更難參與家人的數位日常。',approach:'規劃生活明信片、世代用語解碼、防詐檢測與數位小幫手，將多模態辨識、語音輸入與使用者確認流程放進熟悉的 LINE 情境。',contributions:['統籌產品定位與功能規劃，參與長輩與子女的雙向需求調查。','將需求洞察轉化為語音輸入、簡化分享與確認流程。','與團隊整合 AI 應用情境、商業提案與隱私考量。'],outcome:'於 2026 第四屆解決未來問題能力競賽獲佳作，賽事共 88 組參賽。',learning:'好的 AI 服務，可以協助人與人互動，而非取代關係。',status:'團隊服務提案與原型'},
     en:{name:'Family Bridge',subtitle:'Let technology bring generations closer.',role:'Team CEO · User research · Product planning',award:'Honorable mention · Future Problem-Solving',summary:'A LINE-based concept using voice and generative AI to reduce digital anxiety and support intergenerational communication.',problem:'Typing difficulties, unfamiliar online language and complex interfaces can make it harder for older adults to share everyday life.',approach:'The proposal combines life postcards, slang explanations, suspicious-message checks and a digital assistant with voice input and confirmation flows.',contributions:['Led product positioning and feature planning, drawing on research with older adults and their children.','Translated needs into simpler sharing, voice input and confirmation flows.','Collaborated on AI use cases, business planning and privacy considerations.'],outcome:'Honorable mention among 88 teams in the 2026 4th Future Problem-Solving Competition.',learning:'AI can support human connection without replacing it.',status:'Team service proposal & prototype'},
     links:[['demo','https://frontend-zeta-blue-64.vercel.app/']]
@@ -107,6 +107,34 @@ export const awards = [
  [2026,'social','第十屆 3S 創客競賽','入圍獎','10th 3S Maker Competition','Finalist'],
  [2026,'social','第六屆臺灣尤努斯創新獎','入圍 · 233 組入選 10 組','6th Taiwan Yunus Innovation Award','Finalist · 10 of 233 teams']
 ];
+
+// Photos are matched to event headings and figure captions in the supplied portfolio.
+// Keep this mapping explicit: an award without a confirmed event photo stays text-only.
+export const eventPhotos = {
+ 'buildmode-team.jpg': {width:1196,height:691,zh:'2026 BUILDMODE GEN-AI HACKATHON｜團隊獲獎合影',en:'2026 BUILDMODE GEN-AI HACKATHON · Team award photo',project:'tapable'},
+ 'nutrition-team.jpg': {width:763,height:489,zh:'2026 Healthy×Happy 創新創業競賽｜第一名合影',en:'2026 Healthy×Happy · First-place team photo',project:'nutrition'},
+ 'finplanet-team.jpg': {width:884,height:663,zh:'2026 銘傳大學管理學院創業競賽｜第一名合影',en:'2026 MCU School of Management Entrepreneurship Competition · First-place team photo'},
+ 'atcc-team.jpg': {width:803,height:701,zh:'2026 ATCC 全國大專院校商業個案大賽｜團隊合影',en:'2026 ATCC College Business Case Competition · Team photo'},
+ 'financept-team.jpg': {width:715,height:459,zh:'2025 AI 金融科技創新創意競賽｜與指導教授合影',en:'2025 AI FinTech Innovation and Creativity Competition · With our faculty advisor',project:'financept'},
+ 'family-team.jpg': {width:651,height:399,zh:'2026 第四屆解決未來問題能力競賽｜團隊獲獎合影',en:'2026 4th Future Problem-Solving Competition · Team award photo',project:'family'},
+ 'yunus-activity.jpg': {width:861,height:909,zh:'2026 第六屆臺灣尤努斯創新獎｜入圍活動現場',en:'2026 6th Taiwan Yunus Innovation Award · At the finalist event'},
+ 'logitech-ambassadors.jpg': {width:607,height:592,zh:'2026 第五屆羅技校園大使｜夥伴合影',en:'2026 Logitech Campus Ambassador Program · With fellow ambassadors'},
+ 'logitech-visit.jpg': {width:601,height:672,zh:'2026 第五屆羅技校園大使｜活動合影',en:'2026 Logitech Campus Ambassador Program · Event photo'}
+};
+
+export const awardPhotos = {
+ '臺灣未來祭 BUILDMODE GEN-AI HACKATHON':'buildmode-team.jpg',
+ 'AI 金融科技創新創意競賽':'financept-team.jpg',
+ '第十屆 Healthy×Happy 創新創業競賽':'nutrition-team.jpg',
+ '銘傳大學管理學院創業競賽':'finplanet-team.jpg',
+ 'ATCC 全國大專院校商業個案大賽':'atcc-team.jpg',
+ '第四屆解決未來問題能力競賽':'family-team.jpg',
+ '第六屆臺灣尤努斯創新獎':'yunus-activity.jpg'
+};
+
+export const experiencePhotos = {
+ '第五屆羅技校園大使':['logitech-ambassadors.jpg','logitech-visit.jpg']
+};
 
 export const certifications = [
  ['金融常識與職業道德','Financial Knowledge & Professional Ethics'],['永續發展基礎能力測驗','Sustainable Development Basic Competency Test'],['MOCC 專業能力認證（Excel）','MOCC Excel Certification'],['MOCC 專業能力認證（PowerPoint）','MOCC PowerPoint Certification'],['Gemini 教師認證證書','Gemini Educator Certificate'],['Google Analytics 證照','Google Analytics Certification'],['全民英檢中級','GEPT Intermediate'],['中華民國羽球協會 C 級運動教練','Level C Badminton Coach']
