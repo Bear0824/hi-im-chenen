@@ -1,2 +1,28 @@
-# hi-im-chenen
-范振恩 Chen-En Fan — Finance, AI products, research and ideas in action. 中英文個人作品集。
+# Chen-En Fan — Personal Portfolio
+
+Bilingual static portfolio for 范振恩 / Chen-En Fan. Built with semantic HTML, CSS and a small progressive-enhancement script. No framework, tracking, or API keys required.
+
+## Edit and build
+
+- `content.mjs`: project descriptions, awards, credentials and experience.
+- `build.mjs`: bilingual page templates. Run `node build.mjs` from this folder after editing content.
+- `style.css`: responsive layout and print styles.
+- `app.js`: mobile navigation, project/award filters and résumé printing.
+- `assets/`: selected portraits, event photos and prototype screenshots from the supplied portfolio.
+
+Serve this folder with any local static server, for example `python -m http.server 4173`, and open `http://localhost:4173/`.
+
+## GitHub Pages
+
+Publish the `main` branch from the repository root. `.nojekyll` keeps the static files unchanged. The expected site address is `https://bear0824.github.io/hi-im-chenen/`.
+
+## Content notes
+
+- National Chung Cheng University is clearly listed as planned study beginning August 2027, not current enrollment.
+- Project prototypes and proposals are distinguished from deployed products, certifications and validated outcomes.
+- The source application PDF, transcript, student identifiers, telephone number and Instagram handle are not included.
+- External demos belong to their respective project teams and may change over time.
+- Chinese competition titles follow the supplied résumé; English titles are descriptive translations.
+- Source documents give conflicting years for the fintech micro-program presentation. This item is not added to the dated awards list pending clarification.
+
+© 2026 Chen-En Fan. Personal photographs and project materials are not licensed for reuse.

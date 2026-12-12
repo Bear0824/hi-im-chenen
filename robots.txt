@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bear0824.github.io/hi-im-chenen/sitemap.xml
