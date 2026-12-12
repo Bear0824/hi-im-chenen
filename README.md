@@ -6,6 +6,7 @@ Bilingual static portfolio for 范振恩 / Chen-En Fan. Built with semantic HTML
 
 - `content.mjs`: project descriptions, awards, credentials and experience.
 - `documents.mjs`: verified competition-to-document mapping, original titles and source credits.
+- `wordcloud.mjs`: editable bilingual word cloud built with SVG typography, based on Fan's portfolio and experience.
 - `docs/`: eight original team PDFs matched to six competitions; contents and team credits are preserved.
 - `build.mjs`: bilingual page templates. Run `node build.mjs` from this folder after editing content.
 - `style.css`: responsive layout and print styles.

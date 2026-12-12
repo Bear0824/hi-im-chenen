@@ -17,6 +17,23 @@ footer{background:var(--ink);color:white;padding:74px 0 23px}.footer-top{display
 .portrait-panel>img{object-position:50% 24%;filter:none}
 .portrait-panel .portrait-sticker{top:35px}
 .about-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%}
+.personality-section{padding-bottom:24px}
+.personality-section>h2{margin-bottom:34px}
+.wordcloud-panel{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:45px;align-items:center;padding:38px;background:#edf0e7;border:1px solid #e0e5d8;border-radius:28px}
+.wordcloud-copy{padding:5px 0 5px 8px}
+.wordcloud-note{display:inline-block;border-radius:100px;background:var(--lime);padding:7px 13px;font-family:Consolas,"Microsoft JhengHei",sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;margin-bottom:23px}
+.wordcloud-copy h3{font-size:31px;line-height:1.45;margin-bottom:22px}
+.wordcloud-copy p{font-size:15px;line-height:1.95;color:var(--muted)}
+.wordcloud-copy .text-link{margin-top:26px;font-size:13px}
+.wordcloud-figure{margin:0;min-width:0}
+.wordcloud-art{position:relative;display:block;background:#fffefa;border-radius:22px;box-shadow:0 8px 25px #17243e04;transition:box-shadow .2s}
+.wordcloud-art:hover{box-shadow:0 8px 25px #17243e12}
+.wordcloud-art svg{display:block;width:100%;height:auto;border-radius:22px}
+.wordcloud-expand{position:absolute;right:12px;bottom:10px;display:grid;place-content:center;width:30px;height:30px;font-size:23px;color:var(--blue);border-radius:50%;background:#fffefa}
+.wordcloud-figure figcaption{font-size:11px;line-height:1.8;color:var(--muted);padding:13px 4px 0}
+@media(max-width:1000px){.wordcloud-panel{gap:28px;padding:28px;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.wordcloud-copy h3{font-size:26px}.wordcloud-copy p{font-size:14px}}
+@media(max-width:850px){.wordcloud-panel{grid-template-columns:minmax(0,1fr);padding:32px;gap:30px}.wordcloud-copy{padding:0;max-width:560px}.wordcloud-figure{width:100%;max-width:620px;justify-self:center}.wordcloud-copy h3{font-size:29px}}
+@media(max-width:600px){.personality-section{padding-bottom:12px}.personality-section>h2{font-size:29px;margin-bottom:24px}.wordcloud-panel{padding:22px 14px 18px;border-radius:22px;gap:28px}.wordcloud-copy{padding:0 7px}.wordcloud-note{margin-bottom:19px;font-size:10px}.wordcloud-copy h3{font-size:27px;margin-bottom:18px}.wordcloud-copy p{font-size:14px}.wordcloud-copy .text-link{margin-top:22px}.wordcloud-art,.wordcloud-art svg{border-radius:16px}.wordcloud-expand{width:25px;height:25px;right:7px;bottom:6px;font-size:20px}.wordcloud-figure figcaption{font-size:10px;padding-top:11px}}
 .award-documents{grid-column:3 / -1;width:100%;padding:22px 0 5px;min-width:0}
 .award-documents>.mini-label{font-size:10px;color:var(--blue);margin-bottom:8px}
 .award-documents>h3{font-size:18px;letter-spacing:0;margin-bottom:16px}
