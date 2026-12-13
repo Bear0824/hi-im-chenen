@@ -130,6 +130,27 @@ footer{background:var(--ink);color:white;padding:74px 0 23px}.footer-top{display
 .experience-gallery figcaption{font-size:11px;color:var(--muted);line-height:1.8;margin:12px 5px 0}
 @media(max-width:850px){.award-memory{grid-column:1 / -1;grid-template-columns:minmax(0,1.5fr) minmax(150px,1fr)}.award-memory .event-image-link img{height:280px}.experience-gallery .event-image-link img{height:240px}}
 @media(max-width:600px){.award-memory{grid-template-columns:minmax(0,1fr);gap:0;margin-top:10px;padding:12px;border-radius:17px}.award-memory .event-image-link img{height:auto;max-height:380px}.award-memory figcaption{padding:18px 8px 8px}.award-memory figcaption p{font-size:14px;margin:8px 0 12px}.photo-hint{margin-top:13px}.experience-gallery{gap:13px;grid-template-columns:minmax(0,1fr);max-width:360px}.experience-gallery .event-image-link img{height:auto;max-height:380px}}
+.award-media{grid-column:3/-1;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:18px;margin:4px 0 7px}
+.award-media>figure{grid-column:auto;display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:16px;background:#fffefa;border:1px solid var(--line);border-radius:20px;min-width:0}
+.award-media .event-image-link img,.award-certificate>img{width:100%;height:auto;border-radius:14px}
+.award-media figcaption{padding:18px 6px 6px}
+.award-media figcaption p{font-size:15px;line-height:1.6;margin:8px 0 12px}
+.award-media .mini-label{color:var(--blue);font-size:10px;letter-spacing:.1em}
+.award-media .text-link{font-size:12px}
+.award-media .photo-hint{font-size:11px;margin-top:14px}
+.award-certificate{position:relative}
+@media(min-width:851px){.award-certificate{scroll-margin-top:54px}}
+.award-certificate .text-link::after{content:"";position:absolute;inset:0;border-radius:20px}
+.award-certificate .text-link:focus-visible::after{outline:3px solid var(--blue);outline-offset:3px}
+.award-certificate:has(.text-link:hover){border-color:var(--blue)}
+.certificate-credit{position:relative;text-decoration:underline;text-underline-offset:3px}
+.certificate-credit:hover{color:var(--blue)}
+@media(max-width:850px){.award-media{grid-column:1/-1}}
+@media(max-width:640px){
+ .award-media{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:10px}
+ .award-media>figure{padding:12px;border-radius:17px}
+ .award-media figcaption p{font-size:14px}
+}
 .photo-journal{padding:80px 0 100px;background:#f0f0e6;border-top:1px solid var(--line);overflow:hidden}
 .photo-journal .section-heading{align-items:center;margin-bottom:54px}
 .photo-journal .section-heading>div:last-child{display:flex;align-items:center;gap:36px}

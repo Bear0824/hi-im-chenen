@@ -28,7 +28,7 @@ for(const lang of ['zh','en']){
  const nav=[['works.html',t('作品','Work')],['research.html',t('研究','Research')],['awards.html',t('競賽','Awards')],['about.html',t('關於我','About')],['resume.html',t('履歷','Résumé')]];
  function shell(file,title,content,description){
   const switchUrl=en?`../${file}`:`en/${file}`;
-  return `<!doctype html><html lang="${en?'en':'zh-Hant'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f8f2"><title>${esc(title)} | ${t('范振恩 Chen-En Fan','Chen-En Fan')}</title><meta name="description" content="${esc(description||t('范振恩的作品與實踐：財務金融、AI 產品、永續投資研究與創新創業。','Chen-En Fan’s portfolio in finance, AI products, sustainable-investment research and entrepreneurship.'))}"><meta property="og:title" content="${esc(title)} | Chen-En Fan"><meta property="og:description" content="${esc(description||t('把財金的邏輯，變成有用的創新。','Turning financial thinking into useful ideas.'))}"><meta property="og:type" content="website"><meta property="og:image" content="${person.base}assets/chenen-suit-hd.jpg"><meta property="og:locale" content="${en?'en_US':'zh_TW'}"><link rel="canonical" href="${person.base}${en?'en/':''}${file==='index.html'?'':file}"><link rel="alternate" hreflang="zh-Hant" href="${person.base}${file}"><link rel="alternate" hreflang="en" href="${person.base}en/${file}"><link rel="icon" href="${pre}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${pre}style.css?v=${file==='awards.html'?'award-groups-v1':'hd-photos-20261213'}"><script src="${pre}app.js${file==='awards.html'?'?v=award-groups-v1':''}" defer></script></head><body data-lang="${lang}"><a class="skip-link" href="#main">${t('跳至主要內容','Skip to content')}</a>
+  return `<!doctype html><html lang="${en?'en':'zh-Hant'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f8f2"><title>${esc(title)} | ${t('范振恩 Chen-En Fan','Chen-En Fan')}</title><meta name="description" content="${esc(description||t('范振恩的作品與實踐：財務金融、AI 產品、永續投資研究與創新創業。','Chen-En Fan’s portfolio in finance, AI products, sustainable-investment research and entrepreneurship.'))}"><meta property="og:title" content="${esc(title)} | Chen-En Fan"><meta property="og:description" content="${esc(description||t('把財金的邏輯，變成有用的創新。','Turning financial thinking into useful ideas.'))}"><meta property="og:type" content="website"><meta property="og:image" content="${person.base}assets/chenen-suit-hd.jpg"><meta property="og:locale" content="${en?'en_US':'zh_TW'}"><link rel="canonical" href="${person.base}${en?'en/':''}${file==='index.html'?'':file}"><link rel="alternate" hreflang="zh-Hant" href="${person.base}${file}"><link rel="alternate" hreflang="en" href="${person.base}en/${file}"><link rel="icon" href="${pre}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${pre}style.css?v=${file==='awards.html'?'award-certificates-v1':'hd-photos-20261213'}"><script src="${pre}app.js${file==='awards.html'?'?v=award-groups-v1':''}" defer></script></head><body data-lang="${lang}"><a class="skip-link" href="#main">${t('跳至主要內容','Skip to content')}</a>
   <header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html" aria-label="${t('Fan，回首頁','Fan, home')}">Fan<span class="brand-star">${star}</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="${t('開啟導覽選單','Open navigation')}"><span></span><span></span></button><nav id="main-nav" aria-label="${t('主要導覽','Main navigation')}">${nav.map(([url,label])=>`<a href="${url}" ${file===url?'aria-current="page"':''}>${label}</a>`).join('')}</nav><div class="nav-right"><a class="lang-switch" href="${switchUrl}" hreflang="${en?'zh-Hant':'en'}" lang="${en?'zh-Hant':'en'}" aria-label="${t('Switch to English','切換至中文')}">${en?'中':'EN'} <span aria-hidden="true">↔</span></a><a class="nav-contact" href="#contact">${t('聊聊吧','Let’s talk')} ${arrow}</a></div></div></header>
   <main id="main">${content}</main><footer id="contact"><div class="container"><div class="footer-top"><div><p class="eyebrow light">A GOOD CONVERSATION IS A GOOD START.</p><h2>${t('下一個想法，<br>一起實現。','Let’s make the<br>next idea happen.')}</h2><p>${t('聊金融科技、聊研究，或一起探索新的可能。','Fintech, research, or a new possibility worth exploring.')}</p></div><a class="contact-orbit" href="mailto:${person.email}" aria-label="${t('寄信給范振恩','Email Chen-En Fan')}">${arrow}</a></div><div class="footer-links"><a href="mailto:${person.email}">${person.email}</a>${ext(person.linkedin,'LinkedIn')}${ext(person.github,'GitHub')}<a href="resume.html">${t('查看履歷','View résumé')}</a></div><div class="footer-bottom"><span>© 2026 Chen-En Fan</span><span>${t('持續好奇，把想法變成果。','Stay curious. Make ideas happen.')}</span><a href="#main">${t('回到上方 ↑','Back to top ↑')}</a></div></div></footer></body></html>`;
  }
@@ -77,10 +77,25 @@ for(const lang of ['zh','en']){
  const awardCount=n=>en?`${n} ${n===1?'result':'results'}`:`${n} 筆`;
  const awardIcon=group=>`<span class="award-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${group.icon}</svg></span>`;
  let awardIndex=0;
+ const awardMedia=name=>{
+  const memory=awardMemory(name);
+  if(name!=='臺灣未來祭 BUILDMODE GEN-AI HACKATHON')return memory;
+  const pdf=`${pre}docs/buildmode-proof.pdf#page=2`;
+  const alt=t('BUILDMODE 2026 黑客松第二名獲獎證明，ChatKTV 團隊成員含范振恩','BUILDMODE 2026 Hackathon second-place certificate for Team ChatKTV, listing Chen-En Fan (范振恩)');
+  return `<div class="award-media">${memory}
+   <figure class="award-certificate" id="buildmode-certificate">
+    ${img('buildmode-certificate.png',alt,'width="1280" height="906" loading="lazy" decoding="async"')}
+    <figcaption><span class="mini-label">AWARD CERTIFICATE</span>
+     <p>${t('ChatKTV 團隊｜第二名獲獎證明','Team ChatKTV · Second place')}</p>
+     ${ext(pdf,t('查看獎狀（PDF 第 2 頁）','View certificate (PDF, p. 2)'))}
+     <span class="photo-hint">${ext('https://lintyngru.github.io/hi-im-lulu/project-buildmode.html',t('來源／林亭汝（Lulu）的競賽紀錄','Source · Lulu Lin’s competition record'),'certificate-credit')}</span>
+    </figcaption>
+   </figure></div>`;
+ };
  const awardRow=([year,cat,zhN,zhR,enN,enR])=>`<article class="award-row" data-category="${cat}">
   <span class="award-index" aria-hidden="true">${String(++awardIndex).padStart(2,'0')}</span><span class="award-year">${year}</span>
   <h3>${en?enN:zhN}</h3><span class="award-result">${en?enR:zhR}</span>
-  ${awardMemory(zhN)}${awardDocuments(zhN)}</article>`;
+  ${awardMedia(zhN)}${awardDocuments(zhN)}</article>`;
  const awardGroup=group=>`<section class="award-group" id="${group.id}" aria-labelledby="${group.id}-title" tabindex="-1">
   <header class="award-group-head"><h2 id="${group.id}-title">${group.title}</h2>
    <span class="group-count" data-count-for="${group.id}">${awardCount(group.items.length)}</span>
