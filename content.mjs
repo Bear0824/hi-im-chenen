@@ -111,13 +111,13 @@ export const awards = [
 // Photos are matched to event headings and figure captions in the supplied portfolio.
 // Keep this mapping explicit: an award without a confirmed event photo stays text-only.
 export const eventPhotos = {
- 'buildmode-team.jpg': {width:1196,height:691,zh:'2026 BUILDMODE GEN-AI HACKATHON｜團隊獲獎合影',en:'2026 BUILDMODE GEN-AI HACKATHON · Team award photo',project:'tapable'},
- 'nutrition-team.jpg': {width:763,height:489,zh:'2026 Healthy×Happy 創新創業競賽｜第一名合影',en:'2026 Healthy×Happy · First-place team photo',project:'nutrition'},
- 'finplanet-team.jpg': {width:884,height:663,zh:'2026 銘傳大學管理學院創業競賽｜第一名合影',en:'2026 MCU School of Management Entrepreneurship Competition · First-place team photo'},
- 'atcc-team.jpg': {width:803,height:701,zh:'2026 ATCC 全國大專院校商業個案大賽｜團隊合影',en:'2026 ATCC College Business Case Competition · Team photo'},
- 'financept-team.jpg': {width:715,height:459,zh:'2025 AI 金融科技創新創意競賽｜與指導教授合影',en:'2025 AI FinTech Innovation and Creativity Competition · With our faculty advisor',project:'financept'},
- 'family-team.jpg': {width:651,height:399,zh:'2026 第四屆解決未來問題能力競賽｜團隊獲獎合影',en:'2026 4th Future Problem-Solving Competition · Team award photo',project:'family'},
- 'yunus-activity.jpg': {width:861,height:909,zh:'2026 第六屆臺灣尤努斯創新獎｜入圍活動現場',en:'2026 6th Taiwan Yunus Innovation Award · At the finalist event'},
+ 'buildmode-team.jpg': {competition:'buildmode',width:1196,height:691,zh:'2026 BUILDMODE GEN-AI HACKATHON｜團隊獲獎合影',en:'2026 BUILDMODE GEN-AI HACKATHON · Team award photo',project:'tapable'},
+ 'nutrition-team.jpg': {competition:'healthy-happy',width:763,height:489,zh:'2026 Healthy×Happy 創新創業競賽｜第一名合影',en:'2026 Healthy×Happy · First-place team photo',project:'nutrition'},
+ 'finplanet-team.jpg': {competition:'mcu-entrepreneurship',width:884,height:663,zh:'2026 銘傳大學管理學院創業競賽｜第一名合影',en:'2026 MCU School of Management Entrepreneurship Competition · First-place team photo'},
+ 'atcc-team.jpg': {competition:'atcc',width:803,height:701,zh:'2026 ATCC 全國大專院校商業個案大賽｜團隊合影',en:'2026 ATCC College Business Case Competition · Team photo'},
+ 'financept-team.jpg': {competition:'ai-fintech',width:715,height:459,zh:'2025 AI 金融科技創新創意競賽｜與指導教授合影',en:'2025 AI FinTech Innovation and Creativity Competition · With our faculty advisor',project:'financept'},
+ 'family-team.jpg': {competition:'future-problem-solving',width:651,height:399,zh:'2026 第四屆解決未來問題能力競賽｜團隊獲獎合影',en:'2026 4th Future Problem-Solving Competition · Team award photo',project:'family'},
+ 'yunus-activity.jpg': {competition:'yunus',width:861,height:909,zh:'2026 第六屆臺灣尤努斯創新獎｜入圍活動現場',en:'2026 6th Taiwan Yunus Innovation Award · At the finalist event'},
  'logitech-ambassadors.jpg': {width:607,height:592,zh:'2026 第五屆羅技校園大使｜夥伴合影',en:'2026 Logitech Campus Ambassador Program · With fellow ambassadors'},
  'logitech-visit.jpg': {width:601,height:672,zh:'2026 第五屆羅技校園大使｜活動合影',en:'2026 Logitech Campus Ambassador Program · Event photo'}
 };
