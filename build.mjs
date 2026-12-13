@@ -50,7 +50,7 @@ for(const lang of ['zh','en']){
  const skills=t(['財務報表分析','產品規劃','商業模式','使用者需求','團隊協作','Python 研究實作'],['Financial analysis','Product planning','Business models','User needs','Team coordination','Python research']);
  const wordCloudSection=()=>`<section class="container section personality-section" id="in-a-few-words"><p class="eyebrow">FAN, IN A FEW WORDS</p><h2>${t('把 Fan，放進一朵文字雲。','A few words. A little more Fan.')}</h2><div class="wordcloud-panel"><div class="wordcloud-copy"><span class="wordcloud-note">${t('好奇心 × 行動力','CURIOSITY × ACTION')}</span><h3>${t('理性思考，<br>也熱愛實作。','Think it through.<br>Then bring it to life.')}</h3><p>${t('財金讓我習慣看資料，研究讓我練習追問，而競賽和團隊合作，讓我把想法帶到現場。','Finance has taught me to look at the data. Research keeps me asking questions. Competitions and teamwork give those ideas a place to take shape.')}</p><p>${t('這朵文字雲整理自我的作品與經歷：從分析問題、規劃產品，到聽懂需求、協調夥伴。每個關鍵字，都能在我的故事裡找到一點線索。','These words come from my projects and experiences: analyzing problems, planning products, listening to users and working with teammates. Each one connects to a story in my portfolio.')}</p><a class="text-link" href="works.html">${t('在作品裡，認識 Fan','Meet Fan through the work')} ${arrow}</a></div><figure class="wordcloud-figure"><a class="wordcloud-art" href="${pre}assets/fan-wordcloud-${lang}.svg" target="_blank" rel="noopener noreferrer" aria-label="${t('放大 Fan 的文字雲（另開分頁）','Open Fan’s word cloud in a new tab')}">${fanWordCloud(lang)}<span class="wordcloud-expand" aria-hidden="true">＋</span></a><figcaption>${t('Fan 的關鍵字：理性分析、持續好奇、團隊協作、把想法做出來。','Fan’s keywords: clear thinking, curiosity, teamwork and ideas in action.')}</figcaption></figure></div></section>`;
  const documentHref=file=>`${pre}docs/${file.file}${file.startPage?`#page=${file.startPage}`:''}`;
- const documentCards=(group)=>`<div class="document-grid">${group.files.map(file=>`<a class="document-card" href="${documentHref(file)}" type="application/pdf" target="_blank" rel="noopener noreferrer"><span class="document-icon" aria-hidden="true">PDF</span><span><strong>${file[lang]}</strong><small>${t('原文 PDF','Original Chinese PDF')} · ${file.pages} ${t('頁','pages')} · ${(file.bytes/1048576).toFixed(1)} MB</small></span>${arrow}<span class="sr-only">${t('（另開分頁）',' (opens in a new tab)')}</span></a>`).join('')}</div><p class="document-credit">${t('團隊共同作品，保留原始內容與署名。來源：','Team work, with original content and credits preserved. Source: ')}<a href="${group.source}" target="_blank" rel="noopener noreferrer">${t('Lulu 公開作品集','Lulu’s public portfolio')} ${arrow}<span class="sr-only">${t('（另開分頁）',' (opens in a new tab)')}</span></a></p>`;
+ const documentCards=(group)=>`<div class="document-grid">${group.files.map(file=>`<a class="document-card" href="${documentHref(file)}" type="application/pdf" target="_blank" rel="noopener noreferrer"><span class="document-icon" aria-hidden="true">PDF</span><span><strong>${file[lang]}</strong><small>${t('原文 PDF','Original Chinese PDF')} · ${file.pages} ${t('頁','pages')} · ${(file.bytes/1048576).toFixed(1)} MB</small></span>${arrow}<span class="sr-only">${t('（另開分頁）',' (opens in a new tab)')}</span></a>`).join('')}</div><p class="document-credit">${t('團隊共同作品，保留原始內容與署名。','Original team documents with all contributors credited.')}</p>`;
  const awardDocuments=(name)=>{const group=documentGroups.find(g=>g.award===name);return group?`<section class="award-documents" aria-label="${esc(group[lang]+' '+t('提案文件','proposal documents'))}"><p class="mini-label">${t('提案與成果文件','PROPOSALS & REPORTS')}</p><h2>${group[lang]}</h2>${documentCards(group)}</section>`:'';};
  const mediaLabel=item=>item.id==='buildmode'?t('查看合照與獎狀','Photo & certificate'):t('查看現場照片','View event photo');
  const projectEvent=file=>{
@@ -109,7 +109,6 @@ for(const lang of ['zh','en']){
     <figcaption><span class="mini-label">AWARD CERTIFICATE</span>
      <p>${t('ChatKTV 團隊｜第二名獲獎證明','Team ChatKTV · Second place')}</p>
      ${ext(pdf,t('查看獎狀（PDF 第 2 頁）','View certificate (PDF, p. 2)'))}
-     <span class="photo-hint">${ext('https://lintyngru.github.io/hi-im-lulu/project-buildmode.html',t('來源／林亭汝（Lulu）的競賽紀錄','Source · Lulu Lin’s competition record'),'certificate-credit')}</span>
     </figcaption>
    </figure></div>`;
  };
@@ -121,7 +120,6 @@ for(const lang of ['zh','en']){
   const documents=group?`<div class="award-files">
    <span class="file-group-name">${esc(group[lang])}</span>
    ${group.files.map(file=>ext(documentHref(file),`<span class="file-type">PDF</span>${esc(file[lang])}`,'award-file')).join('')}
-   ${ext(group.source,t('來源','Source'),'award-source')}
   </div>`:'';
   return `<div class="award-links">${visit}${documents}</div>`;
  };

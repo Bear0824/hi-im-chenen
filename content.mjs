@@ -1,6 +1,6 @@
 export const person = {
   email: 'crazyfanbear@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/%E6%8C%AF%E6%81%A9-%E8%8C%83-103279393/',
+  linkedin: 'https://www.linkedin.com/in/chen-en-fan-103279393/',
   github: 'https://github.com/Bear0824',
   base: 'https://bear0824.github.io/hi-im-chenen/'
 };
