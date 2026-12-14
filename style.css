@@ -137,6 +137,32 @@ footer{background:var(--ink);color:white;padding:74px 0 23px}.footer-top{display
 .award-media .text-link{font-size:12px}
 .award-media .photo-hint{font-size:11px;margin-top:14px}
 .award-certificate{position:relative}
+.solo-certificate{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(265px,1fr);gap:clamp(24px,4vw,54px);align-items:center;margin:0;padding:20px;background:white;border:1px solid var(--line);border-radius:20px}
+.solo-certificate>img{border-radius:0}
+.solo-certificate figcaption{padding:15px 12px 15px 0}
+.solo-certificate .mini-label{display:block;line-height:1.65;font-size:11px;color:var(--blue)}
+.solo-certificate h2{font-size:clamp(25px,2.4vw,32px);margin:22px 0 8px}
+.solo-certificate p{font-size:17px;line-height:1.45;font-weight:700;margin:0}
+.solo-certificate time{display:block;font-size:14px;color:var(--muted);margin:8px 0 24px}
+.solo-certificate .button{font-size:14px;gap:12px;padding:11px 19px;min-height:46px}
+.solo-certificate .button::after{content:"";position:absolute;inset:0;border-radius:20px}
+.solo-certificate .button:hover{transform:none}
+.solo-certificate:has(.button:hover){border-color:var(--blue)}
+.related-track{display:flex;justify-content:flex-end;margin:25px 0 0}
+.related-track .text-link{font-size:14px}
+@media(max-width:800px){
+ .solo-certificate{grid-template-columns:minmax(0,1fr);gap:18px;padding:12px}
+ .solo-certificate figcaption{padding:18px 8px 10px;border-top:1px solid var(--line)}
+ .solo-certificate .mini-label br{display:none}
+ .solo-certificate h2{margin:13px 0 6px}
+ .solo-certificate time{margin:6px 0 16px}
+ .related-track{justify-content:flex-start}
+}
+@media(max-width:520px){
+ .solo-certificate .mini-label br{display:block}
+ .solo-certificate .button{width:100%;padding-inline:12px;font-size:13px}
+ .related-track .text-link{font-size:13px}
+}
 @media(min-width:851px){.award-certificate{scroll-margin-top:54px}}
 .award-certificate .text-link::after{content:"";position:absolute;inset:0;border-radius:20px}
 .award-certificate .text-link:focus-visible::after{outline:3px solid var(--blue);outline-offset:3px}

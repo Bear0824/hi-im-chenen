@@ -122,6 +122,28 @@ export const eventPhotos = {
  'logitech-visit.jpg': {width:601,height:672,zh:'2026 第五屆羅技校園大使｜活動合影',en:'2026 Logitech Campus Ambassador Program · Event photo'}
 };
 
+// Use exact event titles so a certificate cannot be shown under the other track.
+export const awardCertificates = {
+ '臺灣未來祭 BUILDMODE GEN-AI HACKATHON': {
+  id:'buildmode', team:'ChatKTV', pdf:'buildmode-proof.pdf#page=2', preview:'buildmode-certificate.png', width:1280, height:906,
+  zh:'第二名獲獎證明', en:'Second place',
+  altZh:'BUILDMODE 2026 黑客松第二名獲獎證明，ChatKTV 團隊成員含范振恩',
+  altEn:'BUILDMODE 2026 Hackathon second-place certificate for Team ChatKTV, listing Chen-En Fan (范振恩)'
+ },
+ 'AI 座艙感知與視覺化 Hackathon · 創意組': {
+  id:'cockpit-creative', team:'TapAble', pdf:'tapable-cockpit-creative.pdf', preview:'tapable-cockpit-creative.png', width:1680, height:1204,
+  zh:'創意組金獎', en:'Creative track · Gold award',
+  altZh:'4SA × AMSC 智慧座艙黑客松創意組金獎，TapAble 團隊成員含范振恩',
+  altEn:'4SA × AMSC Smart Cockpit Hackathon, Creative track Gold award for Team TapAble, listing Chen-En Fan (范振恩)'
+ },
+ 'AI 座艙感知與視覺化 Hackathon · 實作組': {
+  id:'cockpit-implementation', team:'TapAble', pdf:'tapable-cockpit-implementation.pdf', preview:'tapable-cockpit-implementation.png', width:1680, height:1204,
+  zh:'實作組潛力新星獎', en:'Implementation track · Rising Star award',
+  altZh:'4SA × AMSC 智慧座艙黑客松實作組潛力新星獎，TapAble 團隊成員含范振恩',
+  altEn:'4SA × AMSC Smart Cockpit Hackathon, Implementation track Rising Star award for Team TapAble, listing Chen-En Fan (范振恩)'
+ }
+};
+
 export const awardPhotos = {
  '臺灣未來祭 BUILDMODE GEN-AI HACKATHON':'buildmode-team.jpg',
  'AI 金融科技創新創意競賽':'financept-team.jpg',

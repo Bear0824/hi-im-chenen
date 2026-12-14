@@ -7,7 +7,7 @@ Bilingual static portfolio for 范振恩 / Chen-En Fan. Built with semantic HTML
 - `content.mjs`: project descriptions, awards, credentials and experience.
 - `documents.mjs` maps the original team documents and their titles to the relevant competitions.
 - `wordcloud.mjs`: editable bilingual word cloud built with SVG typography, based on Fan's portfolio and experience.
-- `docs/` contains eight original team PDFs matched to six competitions and the two-page BUILDMODE certificate PDF.
+- `docs/` contains eight original team proposals and reports, the two-page BUILDMODE certificate PDF, and separate creative and implementation track certificates for Team TapAble.
 - `build.mjs`: bilingual page templates. Run `node build.mjs` from this folder after editing content.
 - `style.css`: responsive layout and print styles.
 - `app.js`: mobile navigation, project/award filters and résumé printing.
@@ -15,7 +15,7 @@ Bilingual static portfolio for 范振恩 / Chen-En Fan. Built with semantic HTML
 
 The homepage and About page use five original studio photographs exported at 1920 × 2880 or 2880 × 1920 (JPEG quality 94). The About page also shows the Logitech and student association photos.
 
-Each competition with a verified photo has its own bilingual `competition-*.html` pages. The competition index and project pages link to these pages. Only the individual competition pages embed event photos or the award certificate. All of these pages and files remain publicly accessible by URL. To add a new event photo, give it a stable `competition` slug in `eventPhotos` and map the exact event name in `awardPhotos`. Rebuild both languages with `node build.mjs`.
+Each competition with a verified photo or certificate has its own bilingual `competition-*.html` pages. Only the individual competition pages embed competition photos or certificates. These pages and their files are publicly accessible by URL. Map the exact event title to its files in `awardPhotos` or `awardCertificates`, use the same competition slug for both and rebuild with `node build.mjs`.
 
 Serve this folder with any local static server, for example `python -m http.server 4173`, and open `http://localhost:4173/`.
 

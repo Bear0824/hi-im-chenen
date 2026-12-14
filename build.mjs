@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {projects,awards,awardPhotos,eventPhotos,experiencePhotos,certifications,experiences,person} from './content.mjs';
+import {projects,awards,awardCertificates,awardPhotos,eventPhotos,experiencePhotos,certifications,experiences,person} from './content.mjs';
 import {documentGroups} from './documents.mjs';
 import {fanWordCloud} from './wordcloud.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url));
@@ -22,12 +22,19 @@ const hdPortraits={
  'chenen-curious.webp':{file:'chenen-curious-hd.jpg',width:1920,height:2880},
  'chenen-relaxed.webp':{file:'chenen-relaxed-hd.jpg',width:2880,height:1920}
 };
-// Keep one dedicated, directly linkable page for each competition with verified photos.
-const competitionPages=awards.filter(([, ,name])=>awardPhotos[name]).map(award=>{
- const file=awardPhotos[award[2]],id=eventPhotos[file].competition;
- if(!id)throw new Error(`Missing competition slug for ${file}`);
- return {award,file,id,page:`competition-${id}`,anchor:id==='buildmode'?'buildmode-certificate':`event-${id}`};
+// Media is only embedded on dedicated competition pages.
+const competitionPages=awards.filter(([, ,name])=>awardPhotos[name]||awardCertificates[name]).map(award=>{
+ const file=awardPhotos[award[2]],certificate=awardCertificates[award[2]];
+ const id=certificate?.id||eventPhotos[file]?.competition;
+ if(!id||(file&&eventPhotos[file]?.competition!==id))throw new Error(`Check the competition mapping for ${award[2]}`);
+ return {award,file,certificate,id,page:`competition-${id}`,anchor:id==='buildmode'?'buildmode-certificate':`event-${id}`};
 });
+for(const [name,cert] of Object.entries(awardCertificates)){
+ if(!competitionPages.some(item=>item.award[2]===name))throw new Error(`Unknown award ${name}`);
+ for(const asset of [`docs/${cert.pdf.split("#")[0]}`,`assets/${cert.preview}`]){
+  if(!fs.existsSync(path.join(root,asset)))throw new Error(`Missing ${asset}`);
+ }
+}
 if(new Set(competitionPages.map(item=>item.page)).size!==competitionPages.length)throw new Error('Duplicate competition page');
 const competitionForPhoto=file=>competitionPages.find(item=>item.file===file);
 for(const lang of ['zh','en']){
@@ -46,7 +53,7 @@ for(const lang of ['zh','en']){
   const switchUrl=en?`../${file}`:`en/${file}`;
   const eventPage=file.startsWith('competition-'),awardsPage=eventPage||file==='awards.html';
   const eventStyles=awardsPage||projects.some(p=>p.photo&&file===`project-${p.id}.html`);
-  return `<!doctype html><html lang="${en?'en':'zh-Hant'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f8f2"><title>${esc(title)} | ${t('范振恩 Chen-En Fan','Chen-En Fan')}</title><meta name="description" content="${esc(description||t('范振恩的作品與實踐：財務金融、AI 產品、永續投資研究與創新創業。','Chen-En Fan’s portfolio in finance, AI products, sustainable-investment research and entrepreneurship.'))}"><meta property="og:title" content="${esc(title)} | Chen-En Fan"><meta property="og:description" content="${esc(description||t('把財金的邏輯，變成有用的創新。','Turning financial thinking into useful ideas.'))}"><meta property="og:type" content="website"><meta property="og:image" content="${person.base}assets/chenen-suit-hd.jpg"><meta property="og:locale" content="${en?'en_US':'zh_TW'}"><link rel="canonical" href="${person.base}${en?'en/':''}${file==='index.html'?'':file}"><link rel="alternate" hreflang="zh-Hant" href="${person.base}${file}"><link rel="alternate" hreflang="en" href="${person.base}en/${file}"><link rel="icon" href="${pre}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${pre}style.css?v=${['index.html','research.html','resume.html'].includes(file)?'nstc-115-v1':eventStyles?'competition-pages-v1':'hd-photos-20261213'}"><script src="${pre}app.js${file==='awards.html'?'?v=award-groups-v1':''}" defer></script></head><body data-lang="${lang}"><a class="skip-link" href="#main">${t('跳至主要內容','Skip to content')}</a>
+  return `<!doctype html><html lang="${en?'en':'zh-Hant'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f8f2"><title>${esc(title)} | ${t('范振恩 Chen-En Fan','Chen-En Fan')}</title><meta name="description" content="${esc(description||t('范振恩的作品與實踐：財務金融、AI 產品、永續投資研究與創新創業。','Chen-En Fan’s portfolio in finance, AI products, sustainable-investment research and entrepreneurship.'))}"><meta property="og:title" content="${esc(title)} | Chen-En Fan"><meta property="og:description" content="${esc(description||t('把財金的邏輯，變成有用的創新。','Turning financial thinking into useful ideas.'))}"><meta property="og:type" content="website"><meta property="og:image" content="${person.base}assets/chenen-suit-hd.jpg"><meta property="og:locale" content="${en?'en_US':'zh_TW'}"><link rel="canonical" href="${person.base}${en?'en/':''}${file==='index.html'?'':file}"><link rel="alternate" hreflang="zh-Hant" href="${person.base}${file}"><link rel="alternate" hreflang="en" href="${person.base}en/${file}"><link rel="icon" href="${pre}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${pre}style.css?v=${['index.html','research.html','resume.html'].includes(file)?'nstc-115-v1':file==='awards.html'||file.startsWith('competition-cockpit-')?'cockpit-awards-v1':eventStyles?'competition-pages-v1':'hd-photos-20261213'}"><script src="${pre}app.js${file==='awards.html'?'?v=award-groups-v1':''}" defer></script></head><body data-lang="${lang}"><a class="skip-link" href="#main">${t('跳至主要內容','Skip to content')}</a>
   <header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html" aria-label="${t('Fan，回首頁','Fan, home')}">Fan<span class="brand-star">${star}</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="${t('開啟導覽選單','Open navigation')}"><span></span><span></span></button><nav id="main-nav" aria-label="${t('主要導覽','Main navigation')}">${nav.map(([url,label])=>`<a href="${url}" ${(eventPage?'awards.html':file)===url?'aria-current="page"':''}>${label}</a>`).join('')}</nav><div class="nav-right"><a class="lang-switch" href="${switchUrl}" hreflang="${en?'zh-Hant':'en'}" lang="${en?'zh-Hant':'en'}" aria-label="${t('Switch to English','切換至中文')}">${en?'中':'EN'} <span aria-hidden="true">↔</span></a><a class="nav-contact" href="#contact">${t('聊聊吧','Let’s talk')} ${arrow}</a></div></div></header>
   <main id="main">${content}</main><footer id="contact"><div class="container"><div class="footer-top"><div><p class="eyebrow light">A GOOD CONVERSATION IS A GOOD START.</p><h2>${t('下一個想法，<br>一起實現。','Let’s make the<br>next idea happen.')}</h2><p>${t('聊金融科技、聊研究，或一起探索新的可能。','Fintech, research, or a new possibility worth exploring.')}</p></div><a class="contact-orbit" href="mailto:${person.email}" aria-label="${t('寄信給范振恩','Email Chen-En Fan')}">${arrow}</a></div><div class="footer-links"><a href="mailto:${person.email}">${person.email}</a>${ext(person.linkedin,'LinkedIn')}${ext(person.github,'GitHub')}<a href="resume.html">${t('查看履歷','View résumé')}</a></div><div class="footer-bottom"><span>© 2026 Chen-En Fan</span><span>${t('持續好奇，把想法變成果。','Stay curious. Make ideas happen.')}</span><a href="#main">${t('回到上方 ↑','Back to top ↑')}</a></div></div></footer></body></html>`;
  }
@@ -60,7 +67,8 @@ for(const lang of ['zh','en']){
  const documentHref=file=>`${pre}docs/${file.file}${file.startPage?`#page=${file.startPage}`:''}`;
  const documentCards=(group)=>`<div class="document-grid">${group.files.map(file=>`<a class="document-card" href="${documentHref(file)}" type="application/pdf" target="_blank" rel="noopener noreferrer"><span class="document-icon" aria-hidden="true">PDF</span><span><strong>${file[lang]}</strong><small>${t('原文 PDF','Original Chinese PDF')} · ${file.pages} ${t('頁','pages')} · ${(file.bytes/1048576).toFixed(1)} MB</small></span>${arrow}<span class="sr-only">${t('（另開分頁）',' (opens in a new tab)')}</span></a>`).join('')}</div><p class="document-credit">${t('團隊共同作品，保留原始內容與署名。','Original team documents with all contributors credited.')}</p>`;
  const awardDocuments=(name)=>{const group=documentGroups.find(g=>g.award===name);return group?`<section class="award-documents" aria-label="${esc(group[lang]+' '+t('提案文件','proposal documents'))}"><p class="mini-label">${t('提案與成果文件','PROPOSALS & REPORTS')}</p><h2>${group[lang]}</h2>${documentCards(group)}</section>`:'';};
- const mediaLabel=item=>item.id==='buildmode'?t('查看合照與獎狀','Photo & certificate'):t('查看現場照片','View event photo');
+ const mediaLabel=item=>!item.certificate?t('查看現場照片','View event photo'):
+  item.file?t('查看合照與獎狀','Photo & certificate'):t('查看獎狀','View certificate');
  const projectEvent=file=>{
   if(!file)return '';
   const item=competitionForPhoto(file);
@@ -122,24 +130,38 @@ for(const lang of ['zh','en']){
  const awardIcon=group=>`<span class="award-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${group.icon}</svg></span>`;
  let awardIndex=0;
  const awardMedia=name=>{
-  const memory=awardMemory(name);
-  if(name!=='臺灣未來祭 BUILDMODE GEN-AI HACKATHON')return memory;
-  const pdf=`${pre}docs/buildmode-proof.pdf#page=2`;
-  const alt=t('BUILDMODE 2026 黑客松第二名獲獎證明，ChatKTV 團隊成員含范振恩','BUILDMODE 2026 Hackathon second-place certificate for Team ChatKTV, listing Chen-En Fan (范振恩)');
+  const memory=awardMemory(name),cert=awardCertificates[name];
+  if(!cert)return memory;
+  const pdf=`${pre}docs/${cert.pdf}`,alt=en?cert.altEn:cert.altZh;
+  const image=img(cert.preview,alt,`width="${cert.width}" height="${cert.height}" ${memory?'loading="lazy" ':''}decoding="async"`);
+  if(!memory){
+   const related=competitionPages.find(item=>item.certificate?.team===cert.team&&item.certificate!==cert);
+   return `<figure class="award-certificate solo-certificate" id="${cert.id}-certificate">
+    ${image}
+    <figcaption>
+     <span class="mini-label">4SA × AMSC <br>SMART COCKPIT HACKATHON</span>
+     <h2>${t(`${cert.team} 團隊`,`Team ${cert.team}`)}</h2>
+     <p>${cert[lang]}</p>
+     <time datetime="2026-10">${t('2026 年 10 月','October 2026')}</time>
+     ${ext(pdf,t('查看獎狀原檔（PDF）','Open certificate (PDF)'),'button primary')}
+    </figcaption>
+   </figure>${related?`<div class="related-track"><a class="text-link" href="${related.page}.html">${t('另看','Also view')} ${related.certificate[lang]} ${arrow}</a></div>`:''}`;
+  }
   return `<div class="award-media">${memory}
-   <figure class="award-certificate" id="buildmode-certificate">
-    ${img('buildmode-certificate.png',alt,'width="1280" height="906" loading="lazy" decoding="async"')}
+   <figure class="award-certificate" id="${cert.id}-certificate">
+    ${image}
     <figcaption><span class="mini-label">AWARD CERTIFICATE</span>
-     <p>${t('ChatKTV 團隊｜第二名獲獎證明','Team ChatKTV · Second place')}</p>
+     <p>${t(`${cert.team} 團隊｜${cert.zh}`,`Team ${cert.team} · ${cert.en}`)}</p>
      ${ext(pdf,t('查看獎狀（PDF 第 2 頁）','View certificate (PDF, p. 2)'))}
     </figcaption>
    </figure></div>`;
  };
+ const certificateIcon='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 8h10M7 12h3"/><circle cx="15.5" cy="15" r="3.5"/><path d="m13 18-.6 4 3.1-1.5 3.1 1.5-.6-4"/></svg>';
  const eventIcon='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m3 18 5-4 4 3 5-6 4 4"/></svg>';
  const awardLinks=(name,title,item)=>{
   const group=documentGroups.find(g=>g.award===name);
   if(!item&&!group)return '';
-  const visit=item?`<a class="award-visit" href="${item.page}.html" aria-label="${esc(title+' · '+mediaLabel(item))}">${eventIcon}${mediaLabel(item)} ${arrow}</a>`:'';
+  const visit=item?`<a class="award-visit" href="${item.page}.html" aria-label="${esc(title+' · '+mediaLabel(item))}">${item.file?eventIcon:certificateIcon}${mediaLabel(item)} ${arrow}</a>`:'';
   const documents=group?`<div class="award-files">
    <span class="file-group-name">${esc(group[lang])}</span>
    ${group.files.map(file=>ext(documentHref(file),`<span class="file-type">PDF</span>${esc(file[lang])}`,'award-file')).join('')}
@@ -147,7 +169,7 @@ for(const lang of ['zh','en']){
   return `<div class="award-links">${visit}${documents}</div>`;
  };
  const awardRow=([year,cat,zhN,zhR,enN,enR])=>{
-  const item=competitionForPhoto(awardPhotos[zhN]),title=t(zhN,enN);
+  const item=competitionPages.find(entry=>entry.award[2]===zhN),title=t(zhN,enN);
   return `<article class="award-row" data-category="${cat}"${item?` id="${item.anchor}"`:''}>
   <span class="award-index" aria-hidden="true">${String(++awardIndex).padStart(2,'0')}</span><span class="award-year">${year}</span>
   <h3>${esc(title)}</h3><span class="award-result">${esc(t(zhR,enR))}</span>
