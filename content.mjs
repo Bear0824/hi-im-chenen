@@ -88,6 +88,7 @@ export const projects = [
 ];
 
 export const awards = [
+ [2026,'ai','ASUS UGen AI League 創新黑客松','最佳創新獎','ASUS UGen AI League Innovation Hackathon','Best Innovation Award'],
  [2026,'ai','和泰 AI 黑客松','第三名','Hotai AI Hackathon','3rd place'],
  [2026,'ai','NASA 黑客松城市賽','金牌獎','NASA Hackathon · City competition','Gold award'],
  [2026,'ai','臺灣未來祭 BUILDMODE GEN-AI HACKATHON','第二名 · 300 組','BUILDMODE GEN-AI HACKATHON','2nd place · 300 teams'],
