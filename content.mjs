@@ -124,6 +124,27 @@ export const eventPhotos = {
 
 // Use exact event titles so a certificate cannot be shown under the other track.
 export const awardCertificates = {
+ '嘉大業大耐斯品牌創意行銷競賽': {
+  id:'nice', team:'Tapable', label:'NCYU × NICE', date:'2026-11-27',
+  preview:'nice-certificate.jpg', width:1600, height:1131,
+  zh:'耐斯洗髮粉：經典煥新組 · 特優', en:'NICE shampoo powder rebrand · Outstanding award',
+  altZh:'嘉大業大耐斯品牌創意行銷競賽特優獎狀，Tapable 團隊成員含范振恩',
+  altEn:'NCYU and NICE marketing competition award for Team Tapable, listing Chen-En Fan (范振恩)'
+ },
+ '和泰 AI 黑客松': {
+  id:'hotai', team:'Jalan Bareng', label:'HOTAI AI HACKATHON', date:'2026-11-21',
+  preview:'hotai-certificate.jpg', width:1422, height:2000,
+  zh:'陪出門 · 季軍', en:'Care Rides · 3rd place',
+  altZh:'和泰 AI 黑客松「陪出門」季軍獎狀，Jalan Bareng 團隊成員含范振恩',
+  altEn:'Hotai AI Hackathon third-place certificate for Team Jalan Bareng, listing Chen-En Fan (范振恩)'
+ },
+ 'LINE AI 創新創業競賽': {
+  id:'line-ai', team:'TabAble', label:'LINE × AI', date:'2026-10-16',
+  preview:'line-certificate.jpg', width:1400, height:1981,
+  zh:'創新創業競賽 · 季軍', en:'Innovation & Entrepreneurship Competition · 3rd place',
+  altZh:'LINE × AI 創新創業競賽季軍獎狀，得獎人含范振恩',
+  altEn:'LINE × AI Innovation and Entrepreneurship Competition third-place certificate listing Chen-En Fan (范振恩)'
+ },
  '臺灣未來祭 BUILDMODE GEN-AI HACKATHON': {
   id:'buildmode', team:'ChatKTV', pdf:'buildmode-proof.pdf#page=2', preview:'buildmode-certificate.png', width:1280, height:906,
   zh:'第二名獲獎證明', en:'Second place',
@@ -131,12 +152,14 @@ export const awardCertificates = {
   altEn:'BUILDMODE 2026 Hackathon second-place certificate for Team ChatKTV, listing Chen-En Fan (范振恩)'
  },
  'AI 座艙感知與視覺化 Hackathon · 創意組': {
+  series:'cockpit', label:'4SA × AMSC <br>SMART COCKPIT HACKATHON', date:'2026-10',
   id:'cockpit-creative', team:'TapAble', pdf:'tapable-cockpit-creative.pdf', preview:'tapable-cockpit-creative.png', width:1680, height:1204,
   zh:'創意組金獎', en:'Creative track · Gold award',
   altZh:'4SA × AMSC 智慧座艙黑客松創意組金獎，TapAble 團隊成員含范振恩',
   altEn:'4SA × AMSC Smart Cockpit Hackathon, Creative track Gold award for Team TapAble, listing Chen-En Fan (范振恩)'
  },
  'AI 座艙感知與視覺化 Hackathon · 實作組': {
+  series:'cockpit', label:'4SA × AMSC <br>SMART COCKPIT HACKATHON', date:'2026-10',
   id:'cockpit-implementation', team:'TapAble', pdf:'tapable-cockpit-implementation.pdf', preview:'tapable-cockpit-implementation.png', width:1680, height:1204,
   zh:'實作組潛力新星獎', en:'Implementation track · Rising Star award',
   altZh:'4SA × AMSC 智慧座艙黑客松實作組潛力新星獎，TapAble 團隊成員含范振恩',

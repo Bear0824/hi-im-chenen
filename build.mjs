@@ -31,7 +31,9 @@ const competitionPages=awards.filter(([, ,name])=>awardPhotos[name]||awardCertif
 });
 for(const [name,cert] of Object.entries(awardCertificates)){
  if(!competitionPages.some(item=>item.award[2]===name))throw new Error(`Unknown award ${name}`);
- for(const asset of [`docs/${cert.pdf.split("#")[0]}`,`assets/${cert.preview}`]){
+ const assets=[`assets/${cert.preview}`];
+ if(cert.pdf)assets.push(`docs/${cert.pdf.split("#")[0]}`);
+ for(const asset of assets){
   if(!fs.existsSync(path.join(root,asset)))throw new Error(`Missing ${asset}`);
  }
 }
@@ -53,7 +55,8 @@ for(const lang of ['zh','en']){
   const switchUrl=en?`../${file}`:`en/${file}`;
   const eventPage=file.startsWith('competition-'),awardsPage=eventPage||file==='awards.html';
   const eventStyles=awardsPage||projects.some(p=>p.photo&&file===`project-${p.id}.html`);
-  return `<!doctype html><html lang="${en?'en':'zh-Hant'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f8f2"><title>${esc(title)} | ${t('范振恩 Chen-En Fan','Chen-En Fan')}</title><meta name="description" content="${esc(description||t('范振恩的作品與實踐：財務金融、AI 產品、永續投資研究與創新創業。','Chen-En Fan’s portfolio in finance, AI products, sustainable-investment research and entrepreneurship.'))}"><meta property="og:title" content="${esc(title)} | Chen-En Fan"><meta property="og:description" content="${esc(description||t('把財金的邏輯，變成有用的創新。','Turning financial thinking into useful ideas.'))}"><meta property="og:type" content="website"><meta property="og:image" content="${person.base}assets/chenen-suit-hd.jpg"><meta property="og:locale" content="${en?'en_US':'zh_TW'}"><link rel="canonical" href="${person.base}${en?'en/':''}${file==='index.html'?'':file}"><link rel="alternate" hreflang="zh-Hant" href="${person.base}${file}"><link rel="alternate" hreflang="en" href="${person.base}en/${file}"><link rel="icon" href="${pre}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${pre}style.css?v=${['index.html','research.html','resume.html'].includes(file)?'nstc-115-v1':file==='awards.html'||file.startsWith('competition-cockpit-')?'cockpit-awards-v1':eventStyles?'competition-pages-v1':'hd-photos-20261213'}"><script src="${pre}app.js${file==='awards.html'?'?v=award-groups-v1':''}" defer></script></head><body data-lang="${lang}"><a class="skip-link" href="#main">${t('跳至主要內容','Skip to content')}</a>
+  const certificateStyles=file==='awards.html'||competitionPages.some(item=>!item.file&&file===item.page+'.html');
+  return `<!doctype html><html lang="${en?'en':'zh-Hant'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f8f2"><title>${esc(title)} | ${t('范振恩 Chen-En Fan','Chen-En Fan')}</title><meta name="description" content="${esc(description||t('范振恩的作品與實踐：財務金融、AI 產品、永續投資研究與創新創業。','Chen-En Fan’s portfolio in finance, AI products, sustainable-investment research and entrepreneurship.'))}"><meta property="og:title" content="${esc(title)} | Chen-En Fan"><meta property="og:description" content="${esc(description||t('把財金的邏輯，變成有用的創新。','Turning financial thinking into useful ideas.'))}"><meta property="og:type" content="website"><meta property="og:image" content="${person.base}assets/chenen-suit-hd.jpg"><meta property="og:locale" content="${en?'en_US':'zh_TW'}"><link rel="canonical" href="${person.base}${en?'en/':''}${file==='index.html'?'':file}"><link rel="alternate" hreflang="zh-Hant" href="${person.base}${file}"><link rel="alternate" hreflang="en" href="${person.base}en/${file}"><link rel="icon" href="${pre}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${pre}style.css?v=${['index.html','research.html','resume.html'].includes(file)?'nstc-115-v1':certificateStyles?'team-awards-v2':eventStyles?'competition-pages-v1':'hd-photos-20261213'}"><script src="${pre}app.js${file==='awards.html'?'?v=award-groups-v1':''}" defer></script></head><body data-lang="${lang}"><a class="skip-link" href="#main">${t('跳至主要內容','Skip to content')}</a>
   <header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html" aria-label="${t('Fan，回首頁','Fan, home')}">Fan<span class="brand-star">${star}</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="${t('開啟導覽選單','Open navigation')}"><span></span><span></span></button><nav id="main-nav" aria-label="${t('主要導覽','Main navigation')}">${nav.map(([url,label])=>`<a href="${url}" ${(eventPage?'awards.html':file)===url?'aria-current="page"':''}>${label}</a>`).join('')}</nav><div class="nav-right"><a class="lang-switch" href="${switchUrl}" hreflang="${en?'zh-Hant':'en'}" lang="${en?'zh-Hant':'en'}" aria-label="${t('Switch to English','切換至中文')}">${en?'中':'EN'} <span aria-hidden="true">↔</span></a><a class="nav-contact" href="#contact">${t('聊聊吧','Let’s talk')} ${arrow}</a></div></div></header>
   <main id="main">${content}</main><footer id="contact"><div class="container"><div class="footer-top"><div><p class="eyebrow light">A GOOD CONVERSATION IS A GOOD START.</p><h2>${t('下一個想法，<br>一起實現。','Let’s make the<br>next idea happen.')}</h2><p>${t('聊金融科技、聊研究，或一起探索新的可能。','Fintech, research, or a new possibility worth exploring.')}</p></div><a class="contact-orbit" href="mailto:${person.email}" aria-label="${t('寄信給范振恩','Email Chen-En Fan')}">${arrow}</a></div><div class="footer-links"><a href="mailto:${person.email}">${person.email}</a>${ext(person.linkedin,'LinkedIn')}${ext(person.github,'GitHub')}<a href="resume.html">${t('查看履歷','View résumé')}</a></div><div class="footer-bottom"><span>© 2026 Chen-En Fan</span><span>${t('持續好奇，把想法變成果。','Stay curious. Make ideas happen.')}</span><a href="#main">${t('回到上方 ↑','Back to top ↑')}</a></div></div></footer></body></html>`;
  }
@@ -132,18 +135,22 @@ for(const lang of ['zh','en']){
  const awardMedia=name=>{
   const memory=awardMemory(name),cert=awardCertificates[name];
   if(!cert)return memory;
-  const pdf=`${pre}docs/${cert.pdf}`,alt=en?cert.altEn:cert.altZh;
+  const original=pre+(cert.pdf?'docs/'+cert.pdf:'assets/'+cert.preview),alt=en?cert.altEn:cert.altZh;
   const image=img(cert.preview,alt,`width="${cert.width}" height="${cert.height}" ${memory?'loading="lazy" ':''}decoding="async"`);
   if(!memory){
-   const related=competitionPages.find(item=>item.certificate?.team===cert.team&&item.certificate!==cert);
-   return `<figure class="award-certificate solo-certificate" id="${cert.id}-certificate">
+   const related=cert.series&&competitionPages.find(item=>item.certificate?.series===cert.series&&item.certificate!==cert);
+   const [year,month,day]=cert.date.split('-').map(Number);
+   const issued=t(`${year} 年 ${month} 月${day?' '+day+' 日':''}`,
+    new Date(Date.UTC(year,month-1,day||1)).toLocaleDateString('en-US',{timeZone:'UTC',month:'long',day:day?'numeric':undefined,year:'numeric'}));
+   const openLabel=cert.pdf?t('查看獎狀原檔（PDF）','Open certificate (PDF)'):t('查看獎狀原圖','Open full-size certificate');
+   return `<figure class="award-certificate solo-certificate${cert.height>cert.width?' portrait':''}" id="${cert.id}-certificate">
     ${image}
     <figcaption>
-     <span class="mini-label">4SA × AMSC <br>SMART COCKPIT HACKATHON</span>
+     <span class="mini-label">${cert.label}</span>
      <h2>${t(`${cert.team} 團隊`,`Team ${cert.team}`)}</h2>
      <p>${cert[lang]}</p>
-     <time datetime="2026-10">${t('2026 年 10 月','October 2026')}</time>
-     ${ext(pdf,t('查看獎狀原檔（PDF）','Open certificate (PDF)'),'button primary')}
+     <time datetime="${cert.date}">${issued}</time>
+     ${ext(original,openLabel,'button primary')}
     </figcaption>
    </figure>${related?`<div class="related-track"><a class="text-link" href="${related.page}.html">${t('另看','Also view')} ${related.certificate[lang]} ${arrow}</a></div>`:''}`;
   }
@@ -152,7 +159,7 @@ for(const lang of ['zh','en']){
     ${image}
     <figcaption><span class="mini-label">AWARD CERTIFICATE</span>
      <p>${t(`${cert.team} 團隊｜${cert.zh}`,`Team ${cert.team} · ${cert.en}`)}</p>
-     ${ext(pdf,t('查看獎狀（PDF 第 2 頁）','View certificate (PDF, p. 2)'))}
+     ${ext(original,t('查看獎狀（PDF 第 2 頁）','View certificate (PDF, p. 2)'))}
     </figcaption>
    </figure></div>`;
  };

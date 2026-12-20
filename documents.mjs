@@ -3,6 +3,16 @@
 // for a different competition merely because its project or award name is similar.
 export const documentGroups = [
   {
+    id:'cockpit-creative', award:'AI 座艙感知與視覺化 Hackathon · 創意組',
+    zh:'共創世界窗', en:'A Window into a Shared World',
+    files:[{file:'cockpit-creative-proposal.pdf',zh:'提案簡報',en:'Proposal deck',pages:19,bytes:951079}]
+  },
+  {
+    id:'cockpit-implementation', award:'AI 座艙感知與視覺化 Hackathon · 實作組',
+    zh:'警示會找到你的眼睛', en:'Alerts That Follow Your Gaze',
+    files:[{file:'cockpit-implementation-final.pdf',zh:'決賽簡報',en:'Final pitch deck',pages:19,bytes:753975}]
+  },
+  {
     id:'hotai', award:'和泰 AI 黑客松',
     zh:'yoxi 陪出門', en:'yoxi Care Rides',
     files:[{file:'hotai-yoxi-final.pdf',zh:'決賽企畫書',en:'Final proposal',pages:42,bytes:3065923}]

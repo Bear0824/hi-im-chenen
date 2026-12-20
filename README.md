@@ -7,7 +7,7 @@ Bilingual static portfolio for 范振恩 / Chen-En Fan. Built with semantic HTML
 - `content.mjs`: project descriptions, awards, credentials and experience.
 - `documents.mjs` maps the original team documents and their titles to the relevant competitions.
 - `wordcloud.mjs`: editable bilingual word cloud built with SVG typography, based on Fan's portfolio and experience.
-- `docs/` contains eight original team proposals and reports, the two-page BUILDMODE certificate PDF, and separate creative and implementation track certificates for Team TapAble.
+- `docs/` contains ten original team proposals, decks and reports, the two-page BUILDMODE certificate PDF, and separate creative and implementation track certificates for Team TapAble. The NICE, Hotai and LINE certificates use the original JPEGs in `assets/`.
 - `build.mjs`: bilingual page templates. Run `node build.mjs` from this folder after editing content.
 - `style.css`: responsive layout and print styles.
 - `app.js`: mobile navigation, project/award filters and résumé printing.

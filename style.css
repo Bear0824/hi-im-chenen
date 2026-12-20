@@ -139,6 +139,10 @@ footer{background:var(--ink);color:white;padding:74px 0 23px}.footer-top{display
 .award-certificate{position:relative}
 .solo-certificate{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(265px,1fr);gap:clamp(24px,4vw,54px);align-items:center;margin:0;padding:20px;background:white;border:1px solid var(--line);border-radius:20px}
 .solo-certificate>img{border-radius:0}
+@media(min-width:801px){
+ .solo-certificate.portrait{grid-template-columns:minmax(0,1.25fr) minmax(265px,1fr)}
+ .solo-certificate.portrait>img{width:100%;max-height:clamp(470px,67vh,680px);object-fit:contain}
+}
 .solo-certificate figcaption{padding:15px 12px 15px 0}
 .solo-certificate .mini-label{display:block;line-height:1.65;font-size:11px;color:var(--blue)}
 .solo-certificate h2{font-size:clamp(25px,2.4vw,32px);margin:22px 0 8px}
