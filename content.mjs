@@ -112,6 +112,7 @@ export const awards = [
 // Photos are matched to event headings and figure captions in the supplied portfolio.
 // Keep this mapping explicit: an award without a confirmed event photo stays text-only.
 export const eventPhotos = {
+ 'asus-ugen-team.jpg': {competition:'asus-ugen',width:1108,height:1477,zh:'2026 ASUS UGen AI League 創新黑客松｜Battlefield Lightning 團隊手持最佳創新獎獎牌合影',en:'2026 ASUS UGen AI League Innovation Hackathon · Team Battlefield Lightning holding the Best Innovation Award sign'},
  'buildmode-team.jpg': {competition:'buildmode',width:1196,height:691,zh:'2026 BUILDMODE GEN-AI HACKATHON｜團隊獲獎合影',en:'2026 BUILDMODE GEN-AI HACKATHON · Team award photo',project:'tapable'},
  'nutrition-team.jpg': {competition:'healthy-happy',width:763,height:489,zh:'2026 Healthy×Happy 創新創業競賽｜第一名合影',en:'2026 Healthy×Happy · First-place team photo',project:'nutrition'},
  'finplanet-team.jpg': {competition:'mcu-entrepreneurship',width:884,height:663,zh:'2026 銘傳大學管理學院創業競賽｜第一名合影',en:'2026 MCU School of Management Entrepreneurship Competition · First-place team photo'},
@@ -169,6 +170,7 @@ export const awardCertificates = {
 };
 
 export const awardPhotos = {
+ 'ASUS UGen AI League 創新黑客松':'asus-ugen-team.jpg',
  '臺灣未來祭 BUILDMODE GEN-AI HACKATHON':'buildmode-team.jpg',
  'AI 金融科技創新創意競賽':'financept-team.jpg',
  '第十屆 Healthy×Happy 創新創業競賽':'nutrition-team.jpg',
